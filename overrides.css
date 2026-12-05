@@ -89,6 +89,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .consent-field input { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0 0; padding: 0; accent-color: var(--green); }
 .consent-field span { color: inherit !important; }
 .form-note { max-width: 600px; line-height: 1.55; }
+.form-note a { color: #d8ded9; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
 
 /* Footer */
 footer { padding: 72px 0 24px; }
