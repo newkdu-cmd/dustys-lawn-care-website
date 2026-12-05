@@ -1,0 +1,37 @@
+const navToggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.site-nav');
+const mobileNav = matchMedia('(max-width: 720px)');
+
+function setMenu(open, returnFocus = false) {
+  nav.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  document.body.classList.toggle('nav-open', open);
+  if (mobileNav.matches) nav.inert = !open;
+  else nav.inert = false;
+  if (open) nav.querySelector('a')?.focus();
+  if (!open && returnFocus) navToggle.focus();
+}
+
+navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true);
+});
+mobileNav.addEventListener('change', () => setMenu(false));
+setMenu(false);
+
+const header = document.querySelector('.site-header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40), { passive: true });
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+} else {
+  document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+}

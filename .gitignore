@@ -1,0 +1,16 @@
+# Local QA output; do not deploy with the public site.
+responsive-audit/
+responsive-audit.mjs
+updated-*.png
+
+# High-resolution source artwork and photography are retained locally.
+# The public site uses the stripped, optimized derivatives below assets/optimized/.
+assets/*.jpg
+assets/*.png
+
+# Local tooling and operating-system files.
+node_modules/
+.lighthouseci/
+*.log
+.DS_Store
+Thumbs.db
