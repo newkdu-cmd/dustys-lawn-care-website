@@ -37,8 +37,9 @@ test('site JavaScript does not intercept or replace native FormSubmit delivery',
   assert.doesNotMatch(script, /formsubmit\.co|\/ajax\//i);
 });
 
-test('confirmation page does not claim confirmed email delivery', () => {
-  assert.match(thanks, /does not confirm email delivery/i);
+test('confirmation page uses the approved customer-facing message and contact links', () => {
+  assert.match(thanks, /Thank you for contacting Dusty's Lawn Care &amp; Services\. Your request has been submitted for processing\. If your inquiry is urgent, please call us directly at \(519\) 333-8157\./);
+  assert.doesNotMatch(thanks, /third-party form service|email delivery|business mailbox/i);
   assert.match(thanks, /tel:\+15193338157/);
   assert.match(thanks, /mailto:dustin@dustyslawncare\.ca/);
 });
