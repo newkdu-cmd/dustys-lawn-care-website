@@ -18,12 +18,11 @@ test('Formspark redirect and privacy controls are configured', () => {
   assert.doesNotMatch(form, /name="_next"|name="_template"|name="_subject"|name="_url"/);
 });
 
-test('all required customer fields are named and spam controls remain enabled', () => {
+test('all required customer fields are named and autofill-prone honeypot is absent', () => {
   for (const name of ['name', 'phone', 'email', 'property_address', 'property_type', 'service', 'privacy_consent']) {
     assert.match(form, new RegExp(`name="${name}"[^>]*required|required[^>]*name="${name}"`));
   }
-  assert.match(form, /name="company_website"/);
-  assert.match(form, /name="company_website" class="honeypot"/);
+  assert.doesNotMatch(form, /name="company_website"/);
 });
 
 test('diagnostic fields identify the deployed form version and source', () => {
