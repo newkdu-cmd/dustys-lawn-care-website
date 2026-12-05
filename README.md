@@ -16,6 +16,8 @@ Then open <http://localhost:8000>.
 
 The form uses [FormSubmit](https://formsubmit.co/), a free static-site form-to-email service. On the first test submission after launch, FormSubmit sends an activation email to `dustin@dustyslawncare.ca`. Open that email and confirm the form once; subsequent submissions are delivered to the same address. Until activation, the visible phone and email links remain direct contact options.
 
+See [FormSubmit troubleshooting](docs/formsubmit-troubleshooting.md) for activation, diagnostic and end-to-end verification steps.
+
 ## GitHub Pages deployment readiness
 
 The website source is maintained in `newkdu-cmd/dustys-lawn-care-website` on the `main` branch. GitHub Pages and the custom domain must be enabled separately and only when deployment is authorized:

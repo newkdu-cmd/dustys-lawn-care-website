@@ -1,0 +1,7 @@
+{
+  "name": "dustys-lawn-care-website",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
