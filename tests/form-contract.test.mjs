@@ -8,7 +8,7 @@ const thanks = await readFile(new URL('../thanks.html', import.meta.url), 'utf8'
 const form = index.match(/<form class="quote-form[\s\S]*?<\/form>/)?.[0] ?? '';
 
 test('quote form posts directly to the verified Formspark endpoint', () => {
-  assert.match(form, /action="https:\/\/formsubmit\.co\/dustin@dustyslawncare\.ca"/);
+  assert.match(form, /action="https:\/\/submit-form\.com\/Yz0gxHojj"/);
   assert.match(form, /method="POST"/);
 });
 
@@ -23,7 +23,7 @@ test('all required customer fields are named and spam controls remain enabled', 
     assert.match(form, new RegExp(`name="${name}"[^>]*required|required[^>]*name="${name}"`));
   }
   assert.match(form, /name="company_website"/);
-  assert.doesNotMatch(form, /name="_captcha"\s+value="false"/);
+  assert.match(form, /name="company_website" class="honeypot"/);
 });
 
 test('diagnostic fields identify the deployed form version and source', () => {
