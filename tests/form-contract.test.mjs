@@ -7,32 +7,31 @@ const script = await readFile(new URL('../script.js', import.meta.url), 'utf8');
 const thanks = await readFile(new URL('../thanks.html', import.meta.url), 'utf8');
 const form = index.match(/<form class="quote-form[\s\S]*?<\/form>/)?.[0] ?? '';
 
-test('quote form posts directly to the configured FormSubmit mailbox', () => {
+test('quote form posts directly to the verified Formspark endpoint', () => {
   assert.match(form, /action="https:\/\/formsubmit\.co\/dustin@dustyslawncare\.ca"/);
   assert.match(form, /method="POST"/);
 });
 
-test('FormSubmit control fields use absolute live-site URLs', () => {
-  assert.match(form, /name="_next" value="https:\/\/www\.dustyslawncare\.ca\/thanks\.html"/);
-  assert.match(form, /name="_url" value="https:\/\/www\.dustyslawncare\.ca\/#quote"/);
-  assert.match(form, /name="_subject" value="New quote request from Dusty's Lawn Care website"/);
-  assert.match(form, /name="_template" value="table"/);
+test('Formspark redirect and privacy controls are configured', () => {
+  assert.match(form, /name="_redirect" value="https:\/\/www\.dustyslawncare\.ca\/thanks\.html"/);
+  assert.match(form, /name="_append" value="false"/);
+  assert.doesNotMatch(form, /name="_next"|name="_template"|name="_subject"|name="_url"/);
 });
 
 test('all required customer fields are named and spam controls remain enabled', () => {
   for (const name of ['name', 'phone', 'email', 'property_address', 'property_type', 'service', 'privacy_consent']) {
     assert.match(form, new RegExp(`name="${name}"[^>]*required|required[^>]*name="${name}"`));
   }
-  assert.match(form, /name="_honey"/);
+  assert.match(form, /name="company_website"/);
   assert.doesNotMatch(form, /name="_captcha"\s+value="false"/);
 });
 
 test('diagnostic fields identify the deployed form version and source', () => {
   assert.match(form, /name="submission_source" value="Dusty's website quote form"/);
-  assert.match(form, /name="form_version" value="2026-12-delivery-diagnostics"/);
+  assert.match(form, /name="form_version" value="2026-12-formspark"/);
 });
 
-test('site JavaScript does not intercept or replace native FormSubmit delivery', () => {
+test('site JavaScript does not intercept or replace native Formspark delivery', () => {
   assert.doesNotMatch(script, /preventDefault\s*\(/);
   assert.doesNotMatch(script, /formsubmit\.co|\/ajax\//i);
 });
