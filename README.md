@@ -14,9 +14,9 @@ Then open <http://localhost:8000>.
 
 ## Quote form
 
-The form uses [FormSubmit](https://formsubmit.co/), a free static-site form-to-email service. On the first test submission after launch, FormSubmit sends an activation email to `dustin@dustyslawncare.ca`. Open that email and confirm the form once; subsequent submissions are delivered to the same address. Until activation, the visible phone and email links remain direct contact options.
+The form uses [Formspark](https://www.formspark.io/), a static-site form backend. Accepted submissions are retained in the Formspark dashboard and notifications are configured for `dustin@dustyslawncare.ca`. The visible phone and email links remain direct contact options.
 
-See [FormSubmit troubleshooting](docs/formsubmit-troubleshooting.md) for activation, diagnostic and end-to-end verification steps.
+See [Formspark operations and testing](docs/formspark-operations.md) for spam controls, dashboard checks and end-to-end verification steps.
 
 ## GitHub Pages deployment readiness
 
