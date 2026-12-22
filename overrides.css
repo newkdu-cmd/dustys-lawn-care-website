@@ -91,6 +91,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .form-note { max-width: 600px; line-height: 1.55; }
 .form-note a { color: #d8ded9; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 3px; }
 
+/* Commercial brochure download: keeps the quote as the primary action. */
+.commercial-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.commercial-actions .button { max-width: 100%; text-align: center; }
+.commercial-actions .brochure-download {
+  border: 2px solid var(--green-dark);
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  padding: 10px 20px;
+  line-height: 1.35;
+}
+.commercial-actions .brochure-download:hover { background: var(--green); border-color: var(--green); }
+@media (max-width: 420px) {
+  .commercial-actions .button { width: 100%; }
+}
+
 /* Local business partners */
 .partners { position: relative; overflow: hidden; background: linear-gradient(135deg, #101511 0%, #070a08 72%); color: #fff; }
 .partners::before { content: ''; position: absolute; width: 420px; height: 420px; right: -180px; top: -220px; border: 1px solid rgba(131, 240, 0, .18); border-radius: 50%; box-shadow: 0 0 0 54px rgba(131, 240, 0, .025), 0 0 0 108px rgba(131, 240, 0, .018); pointer-events: none; }
