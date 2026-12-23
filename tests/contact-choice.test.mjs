@@ -77,3 +77,12 @@ test('autofill, back navigation and keyboard entry recalculate the contact requi
   m.events.get('focusin')();
   assert.equal(m.phone.message,'');
 });
+
+test('quote form is the primary inquiry action, with text and email reserved for quick questions', () => {
+  const copy = html.match(/<div class="quote-copy reveal">[\s\S]*?<div class="direct-contact"/)?.[0] ?? '';
+  assert.match(copy, /Complete the quote form so we can better understand your property and maintenance needs/);
+  assert.match(copy, /Have a quick question\? Feel free to text or email us directly/);
+  assert.ok(copy.indexOf('Complete the quote form') < copy.indexOf('Have a quick question'));
+  assert.match(html, /href="sms:\+15193338157"><small>Text us<\/small>/);
+  assert.doesNotMatch(html, /Text messages are preferred|Text preferred/i);
+});
