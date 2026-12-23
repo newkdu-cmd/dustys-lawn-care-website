@@ -10,9 +10,10 @@ const js = await readFile(new URL('../script.js', import.meta.url), 'utf8');
 test('mobile quick contact exposes SMS and native quote links without disrupting desktop navigation', () => {
   const bar = html.match(/<nav class="mobile-actions"[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.match(bar, /href="sms:\+15193338157">Text us/);
-  assert.match(bar, /href="#quote">Request a quote/);
+  assert.match(bar, /href="#quote-form">Request a quote/);
+  assert.match(html, /<form class="quote-form reveal" id="quote-form"/);
   assert.match(html, /aria-controls="site-nav" aria-label="Open menu"/);
-  assert.match(html, /class="mobile-nav-extra mobile-nav-quote" href="#quote"/);
+  assert.match(html, /class="mobile-nav-extra mobile-nav-quote" href="#quote-form"/);
   assert.match(css, /\.mobile-nav-extra, \.mobile-actions \{ display: none; \}/);
   assert.match(css, /\.mobile-actions a \{[^}]+min-height: 46px/);
   assert.match(css, /body\.nav-open \.mobile-actions \{ display: none; \}/);
