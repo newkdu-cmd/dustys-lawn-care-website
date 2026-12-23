@@ -336,3 +336,21 @@ footer { padding: 72px 0 24px; }
   .community-grid { grid-template-columns: minmax(0,1fr); }
   .community-copy h2 { font-size: clamp(2.35rem,10.8vw,3.35rem); }
 }
+
+/* Owner spotlight — original site photographs, framed without altering the work. */
+.owner-spotlight { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); gap: clamp(28px,5vw,68px); align-items: center; border-top: 1px solid #c9d0c6; margin-top: 54px; padding-top: 42px; }
+.owner-copy .eyebrow { margin-bottom: 12px; }
+.owner-copy h3 { margin: 0 0 16px; font: 600 clamp(2rem,4vw,3.25rem)/1.08 Oswald; text-transform: uppercase; letter-spacing: -.02em; }
+.owner-copy p:not(.eyebrow) { margin: 0; color: #4d5a50; }
+.owner-photos { margin: 0; min-width: 0; }
+.owner-photo-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.owner-photo-grid img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border: 1px solid #b9c2b8; background: #dfe5da; }
+.owner-photo-first { object-position: 50% 50%; }
+.owner-photo-second { object-position: 50% 40%; }
+.owner-photos figcaption { color: #526056; font-size: .8rem; font-weight: 600; margin-top: 10px; }
+@media (max-width: 720px) {
+  .owner-spotlight { grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 36px; padding-top: 32px; }
+}
+@media (max-width: 480px) {
+  .owner-photo-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+}
