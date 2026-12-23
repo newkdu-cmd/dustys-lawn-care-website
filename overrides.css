@@ -288,3 +288,9 @@ footer { padding: 72px 0 24px; }
   .project-pair figcaption { padding-bottom: 16px; }
   .project-cta .button { width: 100%; text-align: center; }
 }
+
+/* Group portfolio shots from different locations on a project site. */
+.project-view-heading { font-size: .8rem; color: var(--silver); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
+.project-stages-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.project-stages-three img { aspect-ratio: 16/9; }
+@media (max-width: 720px) { .project-stages-three { grid-template-columns: repeat(2,minmax(0,1fr)); } }
