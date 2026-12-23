@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261223-mobile-refinement">
-  <link rel="stylesheet" href="overrides.css?v=20261223-contact-choice">
+  <link rel="stylesheet" href="overrides.css?v=20261223-touch-focus">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"LandscapingBusiness","name":"Dusty's Lawn Care & Services","url":"https://www.dustyslawncare.ca","telephone":"+1-519-333-8157","email":"dustin@dustyslawncare.ca","foundingDate":"2025","areaServed":[{"@type":"City","name":"Sarnia"},{"@type":"AdministrativeArea","name":"Lambton County"}],"address":{"@type":"PostalAddress","addressLocality":"Sarnia","addressRegion":"ON","addressCountry":"CA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"09:00","closes":"18:00"}],"description":"Commercial grounds maintenance, recurring lawn and garden care, seasonal cleanups, snow removal and salting for managed properties in Sarnia and Lambton County. Residential lawn care by availability.","hasOfferCatalog":{"@type":"OfferCatalog","name":"Grounds maintenance services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Recurring lawn maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Garden and landscape bed maintenance"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Spring and fall cleanups"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Aeration and overseeding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Dethatching"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hedge and ornamental trimming"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Snow removal and salting"}}]}}
   </script>
@@ -34,7 +34,7 @@
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#commercial">Commercial</a><a class="mobile-nav-extra" href="#contracts">Maintenance plans</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a class="mobile-nav-extra" href="#community">Community</a><a href="#contact">Contact</a><a class="mobile-nav-extra mobile-nav-quote" href="#quote">Request a quote</a>
+        <a href="#about">About</a><a href="#commercial">Commercial</a><a class="mobile-nav-extra" href="#contracts">Maintenance plans</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a class="mobile-nav-extra" href="#community">Community</a><a href="#contact">Contact</a><a class="mobile-nav-extra mobile-nav-quote" href="#quote-form">Request a quote</a>
       </nav>
       <a class="button button-small header-quote" href="#quote">Request a quote</a>
     </div>
@@ -216,12 +216,12 @@
     <section class="quote section" id="quote">
       <div class="wrap quote-grid">
         <div class="quote-copy reveal"><p class="eyebrow"><span></span> Free quote</p><h2>Let's make your property stand out.</h2><p>Tell us about your property and whether you need recurring lawn care, seasonal grounds maintenance, snow removal and salting, or a customized combination. <strong>Text messages are preferred</strong> for quick inquiries, or use the form to request a free quote. We'll follow up to discuss the details and arrange a site visit if needed.</p><div class="direct-contact"><a href="sms:+15193338157"><small>Text preferred</small><strong>(519)&nbsp;333&#8209;8157</strong></a><a href="mailto:dustin@dustyslawncare.ca"><small>Email us</small><strong>dustin@dustyslawncare.ca</strong></a></div></div>
-        <form class="quote-form reveal" action="https://submit-form.com/Yz0gxHojj" method="POST">
+        <form class="quote-form reveal" id="quote-form" action="https://submit-form.com/Yz0gxHojj" method="POST">
           <input type="hidden" name="_redirect" value="https://www.dustyslawncare.ca/thanks.html"><input type="hidden" name="_append" value="false"><input type="hidden" name="submission_source" value="Dusty's website quote form"><input type="hidden" name="form_version" value="2026-12-formspark">
           <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
           <div class="field-row">
-            <label>Customer or company name <span aria-hidden="true">*</span><input type="text" name="name" required autocomplete="organization" aria-required="true"></label>
-            <label>Property address <span aria-hidden="true">*</span><input type="text" name="property_address" required autocomplete="address-line1" aria-required="true" placeholder="Street address and community"></label>
+            <label>Name or company <span aria-hidden="true">*</span><input type="text" name="name" required autocomplete="organization" aria-required="true"></label>
+            <label>Property address <span aria-hidden="true">*</span><input type="text" name="property_address" required autocomplete="address-line1" aria-required="true" placeholder="Street address and city"></label>
           </div>
           <fieldset class="contact-method" aria-describedby="contact-method-hint">
             <legend>How can we reach you? <span aria-hidden="true">*</span></legend>
@@ -275,7 +275,8 @@
     </div>
     <div class="wrap copyright"><span>© <span id="year"></span> Dusty's Lawn Care &amp; Services</span><span>Locally owned &amp; operated · Established 2025</span></div>
   </footer>
-  <nav class="mobile-actions" aria-label="Quick contact"><a class="mobile-text" href="sms:+15193338157">Text us</a><a class="mobile-quote" href="#quote">Request a quote</a></nav>
+  <nav class="mobile-actions" aria-label="Quick contact"><a class="mobile-text" href="sms:+15193338157">Text us</a><a class="mobile-quote" href="#quote-form">Request a quote</a></nav>
   <script src="script.js?v=20261223-contact-choice"></script>
+  <script src="quote-mobile.js?v=20261223-touch-focus"></script>
 </body>
 </html>
