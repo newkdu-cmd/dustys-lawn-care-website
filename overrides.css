@@ -391,7 +391,7 @@ footer { padding: 72px 0 24px; }
   .mobile-quote { background: var(--green); color: var(--ink); }
   body.nav-open .mobile-actions { display: none; }
   @supports selector(body:has(input:focus)) {
-    body:has(.quote-form :is(input, select, textarea):focus) .mobile-actions { display: none; }
+    html:not(.quote-mobile-ready) body:has(.quote-form :is(input, select, textarea):focus) .mobile-actions { display: none; }
   }
   .copyright { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 
@@ -449,7 +449,19 @@ footer { padding: 72px 0 24px; }
 
 /* Touch and keyboard usability — keep the actual entry control in view. */
 @media (max-width: 820px) {
-  html.quote-editing { scroll-behavior: auto; scroll-padding-top: 12px; scroll-padding-bottom: 42px; }
+  html.quote-editing { scroll-behavior: auto !important; scroll-padding-top: 12px; scroll-padding-bottom: 42px; }
+  /* If the focus script fails to load, Safari can still free the screen itself. */
+  @supports selector(html:has(input:focus)) {
+    html:not(.quote-mobile-ready):has(.quote-form :is(input:not([type=hidden]):not([type=checkbox]), select, textarea):focus) {
+      scroll-behavior: auto;
+      scroll-padding-top: 12px;
+      scroll-padding-bottom: 42px;
+    }
+    html:not(.quote-mobile-ready):has(.quote-form :is(input:not([type=hidden]):not([type=checkbox]), select, textarea):focus) :is(.site-header, .mobile-actions) {
+      visibility: hidden;
+      pointer-events: none;
+    }
+  }
   html.quote-editing .site-header, html.quote-editing .mobile-actions { visibility: hidden; pointer-events: none; }
   .quote-form { padding: 20px 16px; }
   .quote-form .required-note { margin-bottom: 14px; }
