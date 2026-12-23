@@ -62,3 +62,17 @@ test('aeration and dethatching are advertised and selectable for quotes', () => 
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
   assert.ok(schema.hasOfferCatalog.itemListElement.some(offer => offer.itemOffered.name === 'Dethatching'));
 });
+
+test('community section includes real food drive photo and accurately named Nextdoor award', async () => {
+  const community = html.match(/<section class="community[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(community, /The Inn of the Good Shepherd in Sarnia/);
+  assert.match(community, /Nextdoor Fave Award Winner/);
+  assert.match(community, /2026 · Community recognition/);
+  assert.match(community, /Lawn Service category/);
+  assert.doesNotMatch(community, /#1|number one|first place/i);
+  assert.match(html, /href="#community">2026 Nextdoor Fave Award/);
+  assert.match(community, /src="assets\/community\/dustys-food-drive.webp"/);
+  const photo = await readFile(new URL('../assets/community/dustys-food-drive.webp', import.meta.url));
+  assert.equal(photo.subarray(8, 12).toString('ascii'), 'WEBP');
+  assert.ok(photo.length < 200000);
+});

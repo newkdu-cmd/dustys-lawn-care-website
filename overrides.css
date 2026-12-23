@@ -314,3 +314,25 @@ footer { padding: 72px 0 24px; }
   .hero-image-credit { bottom: 14px; right: 16px; max-width: calc(100% - 32px); text-align: right; }
   .commercial-image .image-badge { padding: 16px 20px; }
 }
+
+/* Community involvement and documented local recognition. */
+.trust-row a { color: #e6ece6; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; }
+.trust-row a:hover { color: var(--green); }
+.community { background: #eef0ed; }
+.community-grid { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: clamp(28px,6vw,84px); }
+.community-photo { margin: 0; border: 1px solid #c7cec6; background: #fff; }
+.community-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.community-photo figcaption { font-size: .82rem; font-weight: 700; color: #465347; padding: 13px 18px; }
+.community-copy { min-width: 0; }
+.community-copy h2 { font-size: clamp(2.6rem,4.5vw,4.4rem); overflow-wrap: break-word; }
+.community-copy > h3 { margin: 26px 0 8px; font: 600 1.5rem/1.15 Oswald; text-transform: uppercase; }
+.community-copy > p:not(.eyebrow) { color: #4d5a50; margin: 0 0 26px; }
+.community-award { border: 1px solid #c0c9be; border-left: 4px solid var(--green-dark); background: #fff; padding: clamp(20px,3vw,30px); }
+.community-award .community-award-year { margin: 0 0 10px; font-size: .68rem; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: .12em; }
+.community-award h3 { font: 600 clamp(1.55rem,2.5vw,2rem)/1.1 Oswald; margin: 0 0 10px; text-transform: uppercase; }
+.community-award p { color: #526056; font-size: .88rem; margin: 8px 0 0; }
+.community-award strong { color: var(--ink); }
+@media (max-width: 720px) {
+  .community-grid { grid-template-columns: minmax(0,1fr); }
+  .community-copy h2 { font-size: clamp(2.35rem,10.8vw,3.35rem); }
+}
