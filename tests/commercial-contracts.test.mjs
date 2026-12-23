@@ -42,9 +42,15 @@ test('gallery uses the actual project photos, distinct stage captions, and real 
     assert.ok(image.length < 400000);
   }
   assert.match(html, /src="assets\/projects\/garden-bed-commercial-feature\.webp"/);
-  for (const path of ['hero-lawn-1920.webp']) {
-    assert.match(html, new RegExp('src="assets/optimized/' + path.replace('.', '\\.') + '"[^>]*alt="Representative image'));
+  assert.match(html, /src="assets\/optimized\/hero-commercial-1672\.webp"[^>]*alt="Illustrative image/);
+  assert.match(html, /class="hero-image-credit" href="#gallery">Illustrative image · See our actual projects/);
+  assert.match(html, /property="og:image" content="https:\/\/www\.dustyslawncare\.ca\/assets\/optimized\/hero-commercial-1672\.webp"/);
+  for (const path of ['hero-commercial-960.webp', 'hero-commercial-1672.webp']) {
+    const image = await readFile(new URL('../assets/optimized/' + path, import.meta.url));
+    assert.equal(image.subarray(8, 12).toString('ascii'), 'WEBP');
+    assert.ok(image.length < 450000);
   }
+  assert.match(html, /class="image-badge" href="#garden-title"><strong>Actual project<\/strong>/);
 });
 
 test('aeration and dethatching are advertised and selectable for quotes', () => {

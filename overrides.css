@@ -294,3 +294,23 @@ footer { padding: 72px 0 24px; }
 .project-stages-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .project-stages-three img { aspect-ratio: 16/9; }
 @media (max-width: 720px) { .project-stages-three { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Main photo treatment: clearer imagery without sacrificing headline contrast. */
+.hero-bg { object-position: 58% 55%; filter: none; }
+.hero-shade { background: linear-gradient(90deg, rgba(2,4,3,.95) 0%, rgba(2,4,3,.87) 27%, rgba(3,7,4,.76) 49%, rgba(3,7,4,.42) 74%, rgba(3,7,4,.27) 100%), linear-gradient(0deg, rgba(2,4,3,.54) 0%, transparent 34%); }
+.hero-image-credit { position: absolute; z-index: 3; bottom: 16px; right: max(24px,calc((100% - var(--wrap))/2)); color: #fff; background: rgba(3,7,4,.82); border: 1px solid var(--line); padding: 6px 10px; font-size: .7rem; font-weight: 700; line-height: 1.4; }
+.hero-image-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+.commercial-image img { object-position: 50% 62%; }
+.commercial-image .image-badge { max-width: min(90%,360px); background: rgba(7,16,11,.94); color: #fff; border-top: 3px solid var(--green); padding: 20px 27px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.commercial-image .image-badge strong { font-size: 1.3rem; color: var(--green); }
+.commercial-image .image-badge span { color: #e0e6df; letter-spacing: .06em; margin-top: 5px; }
+.commercial-image .image-badge:hover { background: #07100b; }
+.service-card.feature img { opacity: .96; object-position: 54% 50%; }
+.service-card.feature:after { inset: 0; background: linear-gradient(0deg, rgba(3,8,5,.98) 0%, rgba(3,8,5,.86) 24%, rgba(3,8,5,.32) 47%, transparent 70%); }
+.service-card.feature p { color: #e0e6df; }
+@media (max-width: 720px) {
+  .hero-bg { object-position: 63% 50%; }
+  .hero-shade { background: linear-gradient(180deg, rgba(3,7,4,.50) 0%, rgba(3,7,4,.78) 30%, rgba(3,7,4,.89) 67%, rgba(3,7,4,.9) 100%); }
+  .hero-image-credit { bottom: 14px; right: 16px; max-width: calc(100% - 32px); text-align: right; }
+  .commercial-image .image-badge { padding: 16px 20px; }
+}
