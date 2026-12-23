@@ -8,7 +8,7 @@ const html = await read('index.html');
 const css = await read('premium.css');
 
 test('premium opening balances both client types and provides direct actions and local proof', () => {
-  assert.match(html, /<link rel="stylesheet" href="premium\.css\?v=20261223-premium">/);
+  assert.match(html, /<link rel="stylesheet" href="premium\.css\?v=20261223-premium-stable">/);
   assert.match(html, /Residential &amp; Commercial Grounds Maintenance and Services/);
   const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
   assert.match(hero, /homes, apartments, condominiums and businesses/);
@@ -26,7 +26,7 @@ test('full food drive image is displayed without cropping on desktop and mobile'
     assert.match(rule, /width: 100%/);
     assert.match(rule, /height: auto/);
     assert.match(rule, /object-fit: contain/);
-    assert.match(rule, /aspect-ratio: auto/);
+    assert.match(rule, /aspect-ratio: 1 \/ 1/);
   }
 });
 
