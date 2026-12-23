@@ -20,10 +20,27 @@ test('local search metadata matches advertised services', () => {
   assert.match(html, /<title>Commercial Grounds Maintenance &amp; Snow Removal Sarnia/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.dustyslawncare\.ca\/"/);
 });
-test('gallery does not present representative imagery as completed jobs', () => {
+test('gallery uses the actual project photos, distinct stage captions, and real before-and-after comparisons', async () => {
   const gallery = html.match(/<section class="gallery[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(gallery, /Representative service imagery/);
-  assert.equal((gallery.match(/alt="Representative image/g) ?? []).length, 3);
+  assert.match(gallery, /actual lawn restoration and seasonal cleanup projects/);
+  assert.match(gallery, /id="restoration-title">Lawn restoration/);
+  assert.match(gallery, /id="cleanup-title">Fall leaf cleanup/);
+  assert.equal((gallery.match(/class="project-pair"/g) ?? []).length, 2);
+  assert.equal((gallery.match(/<strong>Before<\/strong>/g) ?? []).length, 2);
+  assert.equal((gallery.match(/<strong>After<\/strong>/g) ?? []).length, 2);
+  assert.equal((gallery.match(/<details class="project-details">/g) ?? []).length, 2);
+  assert.doesNotMatch(gallery, /assets\/optimized\/|Representative image/);
+  const images = [...html.matchAll(/src="(assets\/projects\/[^"]+\.webp)"/g)];
+  assert.equal(images.length, 11);
+  for (const [, path] of images) {
+    const image = await readFile(new URL('../' + path, import.meta.url));
+    assert.equal(image.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(image.subarray(8, 12).toString('ascii'), 'WEBP');
+    assert.ok(image.length < 400000);
+  }
+  for (const path of ['hero-lawn-1920.webp','commercial-property.webp']) {
+    assert.match(html, new RegExp('src="assets/optimized/' + path.replace('.', '\\.') + '"[^>]*alt="Representative image'));
+  }
 });
 
 test('aeration and dethatching are advertised and selectable for quotes', () => {
