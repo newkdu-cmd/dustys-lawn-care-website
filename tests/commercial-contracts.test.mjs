@@ -25,3 +25,13 @@ test('gallery does not present representative imagery as completed jobs', () => 
   assert.match(gallery, /Representative service imagery/);
   assert.equal((gallery.match(/alt="Representative image/g) ?? []).length, 3);
 });
+
+test('aeration and dethatching are advertised and selectable for quotes', () => {
+  assert.match(html, /<h3>Aeration, dethatching &amp; overseeding<\/h3>/);
+  assert.match(plans, /Aeration, dethatching and overseeding options/);
+  const service = html.match(/<select name="service"[\s\S]*?<\/select>/)?.[0] ?? '';
+  assert.match(service, /<option>Aeration &amp; overseeding<\/option>/);
+  assert.match(service, /<option>Dethatching<\/option>/);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  assert.ok(schema.hasOfferCatalog.itemListElement.some(offer => offer.itemOffered.name === 'Dethatching'));
+});
