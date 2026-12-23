@@ -233,3 +233,106 @@ footer { padding: 72px 0 24px; }
   .hero-actions { flex-direction: column; align-items: flex-start; }
   .hero-actions .button { width: 100%; }
 }
+
+/* Recurring commercial contracts */
+.contract-plans { background: #eef0ed; }
+.contract-heading { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 28px 64px; align-items: end; margin-bottom: 40px; }
+.contract-heading h2 { font-size: clamp(2.5rem,4.5vw,4.4rem); overflow-wrap: break-word; }
+.contract-heading > p { margin: 0; color: #4d5a50; }
+.contract-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.contract-card { min-width: 0; background: #fff; border: 1px solid #c9d0c8; border-top: 4px solid var(--green-dark); padding: clamp(22px,3vw,34px); }
+.contract-card h3 { margin: 0 0 20px; font: 600 1.65rem/1.15 Oswald; text-transform: uppercase; }
+.contract-card ul { list-style: none; padding: 0; margin: 0; }
+.contract-card li { padding: 12px 0; border-top: 1px solid #dce1dc; color: #414d43; font-size: .94rem; }
+.contract-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; }
+.contract-footer p { max-width: 600px; margin: 0; color: #526056; font-size: .92rem; }
+.contract-footer .button { flex-shrink: 0; white-space: normal; text-align: center; padding-block: 12px; }
+@media (max-width: 720px) {
+  .contract-heading, .contract-grid { grid-template-columns: minmax(0,1fr); }
+  .contract-heading { gap: 18px; margin-bottom: 28px; }
+  .contract-heading h2 { font-size: clamp(2.35rem,10.8vw,3.35rem); }
+  .contract-footer { flex-direction: column; align-items: stretch; gap: 18px; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(2.15rem,10vw,2.5rem); }
+  .hero-actions { flex-wrap: wrap; }
+}
+
+/* Real project portfolio: large consistent comparisons and optional process views. */
+.project-list { display: grid; gap: 42px; }
+.project-story { min-width: 0; border: 1px solid var(--line); background: var(--charcoal); }
+.project-heading { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 20px 44px; padding: clamp(22px,4vw,42px); }
+.project-heading h3 { font: 600 clamp(1.75rem,3.3vw,2.65rem)/1.05 Oswald; text-transform: uppercase; margin: 0; }
+.project-heading p { color: var(--muted); margin: 0; }
+.project-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px; background: var(--line); }
+.project-pair figure, .project-stages figure { min-width: 0; margin: 0; background: var(--charcoal); }
+.project-pair img { aspect-ratio: 16/9; width: 100%; height: auto; object-fit: cover; }
+.project-pair figcaption { padding: 13px clamp(14px,3vw,26px) 18px; display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: center; color: var(--silver); font-size: .86rem; }
+.project-pair figcaption strong { color: var(--green); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
+.project-details { padding: 0 clamp(18px,4vw,42px); border-top: 1px solid var(--line); }
+.project-details summary { padding: 18px 0; color: var(--green); font-size: .86rem; font-weight: 800; cursor: pointer; }
+.project-details summary:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.project-stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; padding: 0 0 24px; }
+.project-stages-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.project-stages img { aspect-ratio: 3/2; width: 100%; height: auto; object-fit: cover; }
+.project-stages-pair img { aspect-ratio: 16/9; }
+.project-stages figcaption { padding: 8px 0 0; font-size: .78rem; font-weight: 700; color: var(--silver); }
+.project-cta { margin-top: 32px; }
+@media (max-width: 720px) {
+  .project-list { gap: 28px; }
+  .project-heading { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .project-stages { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .project-pair { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .project-pair figcaption { padding-bottom: 16px; }
+  .project-cta .button { width: 100%; text-align: center; }
+}
+
+/* Group portfolio shots from different locations on a project site. */
+.project-view-heading { font-size: .8rem; color: var(--silver); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 12px; }
+.project-stages-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.project-stages-three img { aspect-ratio: 16/9; }
+@media (max-width: 720px) { .project-stages-three { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Main photo treatment: clearer imagery without sacrificing headline contrast. */
+.hero-bg { object-position: 58% 55%; filter: none; }
+.hero-shade { background: linear-gradient(90deg, rgba(2,4,3,.95) 0%, rgba(2,4,3,.87) 27%, rgba(3,7,4,.76) 49%, rgba(3,7,4,.42) 74%, rgba(3,7,4,.27) 100%), linear-gradient(0deg, rgba(2,4,3,.54) 0%, transparent 34%); }
+.hero-image-credit { position: absolute; z-index: 3; bottom: 16px; right: max(24px,calc((100% - var(--wrap))/2)); color: #fff; background: rgba(3,7,4,.82); border: 1px solid var(--line); padding: 6px 10px; font-size: .7rem; font-weight: 700; line-height: 1.4; }
+.hero-image-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+.commercial-image img { object-position: 50% 62%; }
+.commercial-image .image-badge { max-width: min(90%,360px); background: rgba(7,16,11,.94); color: #fff; border-top: 3px solid var(--green); padding: 20px 27px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.commercial-image .image-badge strong { font-size: 1.3rem; color: var(--green); }
+.commercial-image .image-badge span { color: #e0e6df; letter-spacing: .06em; margin-top: 5px; }
+.commercial-image .image-badge:hover { background: #07100b; }
+.service-card.feature img { opacity: .96; object-position: 54% 50%; }
+.service-card.feature:after { inset: 0; background: linear-gradient(0deg, rgba(3,8,5,.98) 0%, rgba(3,8,5,.86) 24%, rgba(3,8,5,.32) 47%, transparent 70%); }
+.service-card.feature p { color: #e0e6df; }
+@media (max-width: 720px) {
+  .hero-bg { object-position: 63% 50%; }
+  .hero-shade { background: linear-gradient(180deg, rgba(3,7,4,.50) 0%, rgba(3,7,4,.78) 30%, rgba(3,7,4,.89) 67%, rgba(3,7,4,.9) 100%); }
+  .hero-image-credit { bottom: 14px; right: 16px; max-width: calc(100% - 32px); text-align: right; }
+  .commercial-image .image-badge { padding: 16px 20px; }
+}
+
+/* Community involvement and documented local recognition. */
+.trust-row a { color: #e6ece6; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 4px; }
+.trust-row a:hover { color: var(--green); }
+.community { background: #eef0ed; }
+.community-grid { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: clamp(28px,6vw,84px); }
+.community-photo { margin: 0; border: 1px solid #c7cec6; background: #fff; }
+.community-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.community-photo figcaption { font-size: .82rem; font-weight: 700; color: #465347; padding: 13px 18px; }
+.community-copy { min-width: 0; }
+.community-copy h2 { font-size: clamp(2.6rem,4.5vw,4.4rem); overflow-wrap: break-word; }
+.community-copy > h3 { margin: 26px 0 8px; font: 600 1.5rem/1.15 Oswald; text-transform: uppercase; }
+.community-copy > p:not(.eyebrow) { color: #4d5a50; margin: 0 0 26px; }
+.community-award { border: 1px solid #c0c9be; border-left: 4px solid var(--green-dark); background: #fff; padding: clamp(20px,3vw,30px); }
+.community-award .community-award-year { margin: 0 0 10px; font-size: .68rem; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: .12em; }
+.community-award h3 { font: 600 clamp(1.55rem,2.5vw,2rem)/1.1 Oswald; margin: 0 0 10px; text-transform: uppercase; }
+.community-award p { color: #526056; font-size: .88rem; margin: 8px 0 0; }
+.community-award strong { color: var(--ink); }
+@media (max-width: 720px) {
+  .community-grid { grid-template-columns: minmax(0,1fr); }
+  .community-copy h2 { font-size: clamp(2.35rem,10.8vw,3.35rem); }
+}
