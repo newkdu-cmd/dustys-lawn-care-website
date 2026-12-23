@@ -20,7 +20,7 @@ function harness({ mobile = true, fieldTop = 400, fieldHeight = 48, hasViewport 
   };
   const field = {
     matches(selector) { return selector.includes('input:not') || (select && selector === 'select'); },
-    getBoundingClientRect: () => ({ top, bottom: top + fieldHeight }),
+    getBoundingClientRect: () => ({ top, bottom: top + fieldHeight, height:fieldHeight }),
     closest: () => ({ getBoundingClientRect: () => ({ top: top - 22 }) }),
   };
   const form = eventTarget({ contains: element => element === field });
@@ -66,48 +66,64 @@ function harness({ mobile = true, fieldTop = 400, fieldHeight = 48, hasViewport 
 }
 
 test('the mobile form loads keyboard assistance and has visible focus states and touch targets', () => {
-  assert.match(html, /<script src="quote-mobile\.js\?v=20261223-keyboard-v2"><\/script>/);
+  assert.match(html, /<script src="quote-mobile\.js\?v=20261223-stable-focus"><\/script>/);
   assert.match(css, /html\.quote-editing \.site-header, html\.quote-editing \.mobile-actions \{ visibility: hidden; pointer-events: none; \}/);
   assert.match(css, /html\.quote-editing \{ scroll-behavior: auto/);
   assert.match(css, /\.quote-form :is\(input, select, textarea\):focus \{[^}]+outline: 2px solid var\(--green\)/);
   assert.match(css, /\.footer-column a \{[^}]+min-height: 44px/);
 });
 
-test('keyboard opening scrolls a covered field above the visible bottom, including a panned visual viewport', () => {
-  const h = harness({ fieldTop: 452 });
+
+test('focus lets Safari position the field first, then corrects a covered field once', () => {
+  const h = harness({fieldTop:620});
   h.focus();
   assert.ok(h.classes.has('quote-editing'));
-  // The field is repositioned immediately even without keyboard events.
-  assert.ok(h.scrolls.length >= 1);
-  h.flush();
+  assert.equal(h.scrolls.length, 0);
+  h.resize(450);
+  h.resize(360, 12);
   h.resize(320, 36);
   h.flush();
-  assert.ok(h.scrolls.length >= 1);
-  const rect = h.field.getBoundingClientRect();
-  assert.ok(rect.bottom <= 36 + 320 - 42);
-  assert.ok(rect.top - 22 >= 36 + 12);
-  assert.ok(h.scrolls.every(s => s.behavior === 'auto'));
+  assert.equal(h.scrolls.length, 1);
+  assert.ok(h.field.getBoundingClientRect().bottom <= 36 + 320 - 36);
+  assert.equal(h.scrolls[0].behavior, 'instant');
 });
 
-test('a field already visible is not unnecessarily scrolled', () => {
-  const h = harness({ fieldTop: 110 });
+test('native scrolling that already exposed a field gets no correction', () => {
+  const h = harness({fieldTop:570});
   h.focus();
   h.resize(320);
+  h.moveField(80);
   h.flush();
   assert.equal(h.scrolls.length, 0);
 });
 
-test('an intentional swipe cancels automatic repositioning', () => {
-  const h = harness();
+test('scroll/resize event storms cannot trigger a second correction', () => {
+  const h = harness({fieldTop:620});
   h.focus();
-  h.resize(320);
-  const before = h.scrolls.length;
-  h.swipe(90);
+  h.resize(320, 36);
   h.flush();
-  assert.equal(h.scrolls.length, before);
+  assert.equal(h.scrolls.length, 1);
+  for (let i=0; i<8; i++) {
+    h.moveField(500+i);
+    h.resize(320-i, 36+i);
+    h.viewport.emit('scroll');
+    h.win.emit('resize');
+    h.form.emit('input',{target:h.field});
+    h.flush();
+  }
+  assert.equal(h.scrolls.length, 1);
 });
 
-test('blur restores the header and keyboard closing can restore it even before blur', () => {
+test('an intentional swipe cancels the single pending adjustment', () => {
+  const h = harness({fieldTop:620});
+  h.focus();
+  h.resize(320);
+  h.swipe(90);
+  h.flush();
+  assert.equal(h.scrolls.length,0);
+});
+
+test('blur restores header; keyboard closing restores it even before blur', () => {
   const h = harness();
   h.focus();
   h.resize(320);
@@ -115,14 +131,14 @@ test('blur restores the header and keyboard closing can restore it even before b
   assert.ok(h.classes.has('quote-editing'));
   h.resize(730);
   h.flush();
-  assert.equal(h.classes.has('quote-editing'), false);
+  assert.equal(h.classes.has('quote-editing'),false);
   h.focus();
   h.blur();
   h.flush();
-  assert.equal(h.classes.has('quote-editing'), false);
+  assert.equal(h.classes.has('quote-editing'),false);
 });
 
-test('desktop form fields are not scrolled or covered by mobile editing styles', () => {
+test('desktop fields are not scrolled or covered by editing styles', () => {
   const h = harness({mobile:false});
   h.focus();
   h.resize(320);
@@ -131,67 +147,91 @@ test('desktop form fields are not scrolled or covered by mobile editing styles',
   assert.equal(h.classes.has('quote-editing'),false);
 });
 
-test('tall textarea focuses its start when it cannot fit entirely above the keyboard', () => {
-  const h = harness({fieldTop:400, fieldHeight:300});
+test('a tall description whose start is hidden is positioned once', () => {
+  const h = harness({fieldTop:400,fieldHeight:300});
   h.focus();
   h.resize(244);
   h.flush();
+  assert.equal(h.scrolls.length,1);
   const rect = h.field.getBoundingClientRect();
   assert.ok(rect.top >= 12 && rect.top <= 45);
+  h.form.emit('input',{target:h.field});
+  h.viewport.emit('scroll');
+  h.flush();
+  assert.equal(h.scrolls.length,1);
 });
 
+test('a tall description whose start is visible does not fight native caret scrolling', () => {
+  const h = harness({fieldTop:36,fieldHeight:300});
+  h.focus();
+  h.resize(244);
+  h.flush();
+  assert.equal(h.scrolls.length,0);
+});
 
-test('a low phone field is visible immediately even when Safari reports no keyboard resize', () => {
+test('a low phone field receives one adjustment even with no viewport resize', () => {
   const h = harness({fieldTop:640});
   h.focus();
-  assert.ok(h.scrolls.length === 1);
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
-  h.moveField(500); // Safari subsequently pans to the original focus location
+  assert.equal(h.scrolls.length,0);
   h.flush();
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
+  assert.equal(h.scrolls.length,1);
+  assert.ok(h.field.getBoundingClientRect().bottom < 293);
 });
 
-test('the conservative correction works without VisualViewport', () => {
-  const h = harness({fieldTop:600, hasViewport:false});
+test('fallback works without VisualViewport', () => {
+  const h = harness({fieldTop:600,hasViewport:false});
   h.focus();
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
+  h.flush();
+  assert.equal(h.scrolls.length,1);
+  assert.ok(h.field.getBoundingClientRect().bottom < 293);
 });
 
-test('a tiny finger movement does not cancel the follow-up correction', () => {
+test('tiny touch movement does not cancel the only correction', () => {
   const h = harness({fieldTop:620});
   h.focus();
   h.swipe(5);
-  h.moveField(520);
   h.flush();
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
+  assert.equal(h.scrolls.length,1);
 });
 
-test('tapping a still-focused field after closing the keyboard starts a new correction', () => {
+test('tapping the still-focused field after closing the keyboard permits one new adjustment', () => {
   const h = harness({fieldTop:600});
   h.focus();
   h.resize(310);
   h.flush();
+  assert.equal(h.scrolls.length,1);
   h.resize(730);
-  h.flush();
   assert.ok(!h.classes.has('quote-editing'));
   h.moveField(630);
   h.click();
+  h.resize(310);
+  h.flush();
   assert.ok(h.classes.has('quote-editing'));
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
+  assert.equal(h.scrolls.length,2);
 });
 
-test('a native select does not assume the text keyboard will open', () => {
+test('native select never schedules automatic scrolling', () => {
   const h = harness({select:true,fieldTop:480});
   h.focus();
   h.flush();
-  assert.equal(h.scrolls.length, 0);
+  assert.equal(h.scrolls.length,0);
 });
 
-test('late automatic panning is corrected when typing without a resize event', () => {
+test('typing while a field is focused cannot trigger any additional scrolling', () => {
   const h = harness({fieldTop:600});
   h.focus();
   h.flush();
+  const count = h.scrolls.length;
   h.moveField(570);
   h.form.emit('input',{target:h.field});
-  assert.ok(h.field.getBoundingClientRect().bottom < 260);
+  h.flush();
+  assert.equal(h.scrolls.length,count);
+});
+
+test('blurring before the delay cancels the correction', () => {
+  const h = harness({fieldTop:620});
+  h.focus();
+  h.blur();
+  h.flush();
+  assert.equal(h.scrolls.length,0);
 });
