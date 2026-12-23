@@ -45,3 +45,22 @@ if ('IntersectionObserver' in window) {
 } else {
   document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
 }
+
+// Require at least one contact method while preserving the browser's native
+// validation and the direct Formspark POST. Email still uses its native type.
+const quoteForm = document.querySelector('.quote-form');
+if (quoteForm) {
+  const phone = quoteForm.elements.namedItem('phone');
+  const email = quoteForm.elements.namedItem('email');
+  if (phone && email) {
+    const syncContactValidation = () => {
+      const hasContact = Boolean(phone.value.trim() || email.value.trim());
+      phone.setCustomValidity(hasContact ? '' : 'Please enter a phone number or email address.');
+    };
+    for (const event of ['input', 'change', 'focusin', 'click', 'keydown']) {
+      quoteForm.addEventListener(event, syncContactValidation);
+    }
+    addEventListener('pageshow', syncContactValidation);
+    syncContactValidation();
+  }
+}
