@@ -1,19 +1,29 @@
 const navToggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.site-nav');
-const mobileNav = matchMedia('(max-width: 720px)');
+const mobileNav = matchMedia('(max-width: 820px)');
+const menuBackground = document.querySelectorAll('main, footer, .mobile-actions, .site-header .brand');
 
 function setMenu(open, returnFocus = false) {
   nav.classList.toggle('open', open);
   navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   document.body.classList.toggle('nav-open', open);
-  if (mobileNav.matches) nav.inert = !open;
-  else nav.inert = false;
+  nav.inert = mobileNav.matches && !open;
+  menuBackground.forEach(element => { element.inert = mobileNav.matches && open; });
   if (open) nav.querySelector('a')?.focus();
   if (!open && returnFocus) navToggle.focus();
 }
 
 navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  if (!mobileNav.matches) return;
+  const target = document.getElementById(link.hash.slice(1));
+  setMenu(false);
+  if (target) {
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }
+}));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) setMenu(false, true);
 });
