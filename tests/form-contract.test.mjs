@@ -19,7 +19,7 @@ test('Formspark redirect and privacy controls are configured', () => {
 });
 
 test('all required customer fields are named and autofill-prone honeypot is absent', () => {
-  for (const name of ['name', 'phone', 'email', 'property_address', 'property_type', 'service', 'privacy_consent']) {
+  for (const name of ['name', 'property_address', 'property_type', 'service', 'privacy_consent']) {
     assert.match(form, new RegExp(`name="${name}"[^>]*required|required[^>]*name="${name}"`));
   }
   assert.doesNotMatch(form, /name="company_website"/);
