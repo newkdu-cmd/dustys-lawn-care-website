@@ -4,8 +4,8 @@ import test from 'node:test';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const plans = html.match(/<section class="contract-plans[\s\S]*?<\/section>/)?.[0] ?? '';
-test('commercial-first homepage and contract scope are clear', () => {
-  assert.match(html, /<h1 id="hero-title"><span>Commercial grounds\.<\/span>/);
+test('homepage serves both residential and commercial clients with clear contract scope', () => {
+  assert.match(html, /class="eyebrow hero-service-line">Residential &amp; Commercial Grounds Maintenance and Services<\/p>/);
   assert.ok(html.indexOf('id="commercial"') < html.indexOf('id="services"'));
   for (const name of ['Growing season', 'Winter maintenance', 'Year-round care']) assert.match(plans, new RegExp(name));
   assert.match(plans, /monthly or seasonal pricing agreed in advance/i);
@@ -17,7 +17,7 @@ test('local search metadata matches advertised services', () => {
   assert.equal(schema.name, "Dusty's Lawn Care & Services");
   assert.ok(schema.areaServed.some(area => area.name === 'Sarnia'));
   assert.ok(schema.hasOfferCatalog.itemListElement.some(offer => offer.itemOffered.name === 'Snow removal and salting'));
-  assert.match(html, /<title>Commercial Grounds Maintenance &amp; Snow Removal Sarnia/);
+  assert.match(html, /<title>Residential &amp; Commercial Lawn Care, Grounds Maintenance &amp; Snow Removal Sarnia/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.dustyslawncare\.ca\/"/);
 });
 test('gallery uses the actual project photos, distinct stage captions, and real before-and-after comparisons', async () => {
@@ -33,18 +33,18 @@ test('gallery uses the actual project photos, distinct stage captions, and real 
   assert.equal((gallery.match(/<strong>After<\/strong>/g) ?? []).length, 3);
   assert.equal((gallery.match(/<details class="project-details">/g) ?? []).length, 3);
   assert.doesNotMatch(gallery, /assets\/optimized\/|Representative image/);
-  const images = [...html.matchAll(/src="(assets\/projects\/[^"]+\.webp)"/g)];
+  const images = [...new Set([...html.matchAll(/src="(assets\/projects\/[^"]+\.webp)"/g)].map(match => match[1]))];
   assert.equal(images.length, 19);
-  for (const [, path] of images) {
+  for (const path of images) {
     const image = await readFile(new URL('../' + path, import.meta.url));
     assert.equal(image.subarray(0, 4).toString('ascii'), 'RIFF');
     assert.equal(image.subarray(8, 12).toString('ascii'), 'WEBP');
     assert.ok(image.length < 400000);
   }
   assert.match(html, /src="assets\/projects\/garden-bed-commercial-feature\.webp"/);
-  assert.match(html, /src="assets\/optimized\/hero-commercial-1672\.webp"[^>]*alt="Illustrative image/);
-  assert.match(html, /class="hero-image-credit" href="#gallery">Illustrative image · See our actual projects/);
-  assert.match(html, /property="og:image" content="https:\/\/www\.dustyslawncare\.ca\/assets\/optimized\/hero-commercial-1672\.webp"/);
+  assert.match(html, /src="assets\/projects\/lawn-restore-after\.webp"[^>]*alt="Actual Dusty’s lawn restoration project/);
+  assert.match(html, /class="hero-image-credit" href="#restoration-title">Actual Dusty’s project · Lawn restoration/);
+  assert.match(html, /property="og:image" content="https:\/\/www\.dustyslawncare\.ca\/assets\/projects\/lawn-restore-after\.webp"/);
   for (const path of ['hero-commercial-960.webp', 'hero-commercial-1672.webp']) {
     const image = await readFile(new URL('../assets/optimized/' + path, import.meta.url));
     assert.equal(image.subarray(8, 12).toString('ascii'), 'WEBP');

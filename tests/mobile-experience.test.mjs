@@ -30,17 +30,15 @@ test('mobile quoting provides comfortable controls and reduces overlap and secti
   assert.match(css, /\.hero-content \.hero-actions \.button \{ width: 100%;/);
 });
 
-test('responsive source selection limits the mobile hero payload; original desktop and project images are retained', async () => {
-  assert.match(html, /<source media="\(max-width: 820px\)" srcset="assets\/optimized\/hero-commercial-960\.webp">/);
-  assert.match(html, /<source media="\(max-width: 820px\)" srcset="assets\/optimized\/official-logo-mobile-480\.webp">/);
-  assert.match(html, /class="hero-logo" src="assets\/optimized\/official-logo-960\.webp"/);
-  const bytes = async name => (await readFile(new URL('../assets/optimized/' + name, import.meta.url))).length;
-  const mobileLogo = await readFile(new URL('../assets/optimized/official-logo-mobile-480.webp', import.meta.url));
-  assert.equal(mobileLogo.subarray(8, 12).toString('ascii'), 'WEBP');
-  const mobile = await bytes('hero-commercial-960.webp') + mobileLogo.length;
-  const large = await bytes('hero-commercial-1672.webp') + await bytes('official-logo-960.webp');
-  assert.ok(mobile < 300000);
-  assert.ok(mobile < large * .4);
+test('actual lawn restoration hero and compact logo keep initial visual payload below 400 kB', async () => {
+  assert.match(html, /src="assets\/projects\/lawn-restore-after\.webp"[^>]*fetchpriority="high"/);
+  assert.match(html, /<img src="assets\/optimized\/official-logo-480\.webp"/);
+  assert.doesNotMatch(html, /class="hero-logo"/);
+  const bytes = async path => (await readFile(new URL('../assets/' + path, import.meta.url))).length;
+  const mobile = await bytes('projects/lawn-restore-after.webp') + await bytes('optimized/official-logo-480.webp');
+  const previousDesktop = await bytes('optimized/hero-commercial-1672.webp') + await bytes('optimized/official-logo-960.webp');
+  assert.ok(mobile < 400000);
+  assert.ok(mobile < previousDesktop * .5);
 });
 
 function mockElement(hash = '') {

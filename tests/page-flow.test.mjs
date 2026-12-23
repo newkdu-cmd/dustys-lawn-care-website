@@ -55,7 +55,7 @@ test('the latest copy retains all services, the actual portfolio and the establi
 test('all 19 portfolio images remain original references, all page images include alternate text and dimensions', () => {
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map(x=>x[0]);
   assert.ok(images.length > 20);
-  assert.equal(images.filter(x=>x.includes('assets/projects/')).length,19);
+  assert.equal(new Set(images.filter(x=>x.includes('assets/projects/')).map(x => x.match(/src="([^"]+)"/)[1])).size, 19);
   for (const image of images) {
     assert.match(image,/\balt="[^"]+"/);
     assert.match(image,/\bwidth="\d+"/);
