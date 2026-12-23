@@ -10,7 +10,7 @@ test('commercial-first homepage and contract scope are clear', () => {
   for (const name of ['Growing season', 'Winter maintenance', 'Year-round care']) assert.match(plans, new RegExp(name));
   assert.match(plans, /monthly or seasonal pricing agreed in advance/i);
   assert.match(plans, /Salting where included in the agreement/);
-  assert.match(plans, /href="#quote"/);
+  assert.match(plans, /href="#quote-form"/);
 });
 test('local search metadata matches advertised services', () => {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
@@ -76,3 +76,4 @@ test('community section includes real food drive photo and accurately named Next
   assert.equal(photo.subarray(8, 12).toString('ascii'), 'WEBP');
   assert.ok(photo.length < 200000);
 });
+
